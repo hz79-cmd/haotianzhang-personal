@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.env*
+.dev.vars*
+.wrangler/
+node_modules/
+*.pem
+*.key
+*.ovpn
+*.ppk
+*.pfx
+*.p12
+*.log

@@ -1,0 +1,7 @@
+# Preserve the original bytes of the deployed site, including its line endings.
+public/** -text
+public/index.html whitespace=cr-at-eol
+public/styles.css whitespace=cr-at-eol
+*.md text eol=lf
+*.py text eol=lf
+*.yml text eol=lf

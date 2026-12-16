@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Haotian Zhang | Assistant Professor, NJIT</title>
+<link href="icon.ico" rel="icon" type="image/x-icon"/>
+<meta content="Haotian Zhang, Assistant Professor of Computer Science at NJIT. Research in binary analysis, reverse engineering, software and systems security, and machine learning for program analysis." name="description"/>
+<meta content="Haotian Zhang, NJIT, Computer Science, AI, Software Security, Binary Analysis, PhD Positions" name="keywords"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root {
+            --primary-color: #004488; /* A professional blue, less harsh than NJIT red for a whole page */
+            --njit-red: #D90000;
+            --secondary-color: #f4f4f9;
+            --text-color: #333;
+            --light-gray: #ccc;
+            --dark-gray: #666;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Sidebar styles */
+        .sidebar {
+            flex: 0 0 280px;
+            margin-right: 40px;
+            text-align: center;
+        }
+
+        .sidebar img.profile-pic {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .sidebar h1 {
+            font-family: 'Roboto', sans-serif;
+            font-size: 2em;
+            margin: 0;
+        }
+
+        .sidebar h2 {
+            font-size: 1.1em;
+            font-weight: 400;
+            color: var(--dark-gray);
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        .sidebar p {
+            font-size: 0.95em;
+            text-align: left;
+            padding-left: 20px;
+        }
+        
+        .sidebar .contact-info a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .sidebar .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-links {
+            margin-top: 20px;
+            text-align: left;
+            padding-left: 20px;
+        }
+
+        .contact-links a {
+            display: inline-block;
+            margin: 5px 10px 5px 0;
+            padding: 5px 10px;
+            border: 1px solid var(--light-gray);
+            border-radius: 5px;
+            color: var(--dark-gray);
+            text-decoration: none;
+            font-size: 0.9em;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .contact-links a:hover {
+            background-color: var(--primary-color);
+            color: #fff;
+            border-color: var(--primary-color);
+        }
+        
+        /* Main content styles */
+        .main-content {
+            flex: 1;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .tab-button {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-family: 'Roboto', sans-serif;
+            color: var(--dark-gray);
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px; /* Align with container border */
+        }
+
+        .tab-button.active {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .tab-content {
+            display: block;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+        
+        h3 {
+            font-family: 'Roboto', sans-serif;
+            font-size: 1.5em;
+            color: var(--primary-color);
+            border-bottom: 1px solid var(--secondary-color);
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+
+        /* Prospective students box */
+        .prospective-students {
+            background-color: var(--secondary-color);
+            border-left: 5px solid var(--njit-red);
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .prospective-students h3 {
+            margin-top: 0;
+            color: var(--njit-red);
+            border: none;
+        }
+
+        /* Publications list styles */
+        .publications-list ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .publications-list li {
+            margin-bottom: 25px;
+        }
+
+        .publications-list .venue {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .publications-list .authors {
+            font-size: 0.95em;
+            color: #555;
+        }
+
+        .publications-list .note {
+            font-style: italic;
+            font-size: 0.9em;
+            color: var(--dark-gray);
+        }
+
+        /* Fun sidenote from original site */
+        .sidenote-toggle { display: none; }
+        .sidenote { display: none; }
+        .sidenote-toggle:checked + .sidenote { display: block; }
+        .sidenote-number:hover { cursor: pointer; }
+        
+        /* ACM badge hover */
+        .icon {
+            height: 4em; vertical-align: middle; display: inline; transition: transform 0.3s ease;
+        }
+        .icon:hover {
+            transform: scale(2.5);
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                margin-top: 20px;
+            }
+            .sidebar {
+                margin-right: 0;
+                margin-bottom: 30px;
+            }
+            .tabs {
+                flex-wrap: wrap;
+            }
+        }
+    
+        /* Content refresh: October 20, 2026. No build tools required. */
+        *, *::before, *::after { box-sizing: border-box; }
+        .main-content { min-width: 0; }
+        .sidebar img.profile-pic { display: block; margin-left: auto; margin-right: auto; }
+        a { color: var(--primary-color); text-underline-offset: 3px; }
+        a:hover { text-decoration-thickness: 2px; }
+        :focus-visible { outline: 3px solid var(--primary-color); outline-offset: 4px; }
+        .skip-link { position: absolute; left: 16px; top: -100px; z-index: 100;
+            background: #fff; padding: 10px 16px; border: 2px solid var(--primary-color); }
+        .skip-link:focus { top: 12px; }
+        .tabs { flex-wrap: wrap; gap: 0; }
+        .tab-button { text-decoration: none; display: inline-block; }
+        .tab-button:hover { background: var(--secondary-color); }
+        .tab-content { scroll-margin-top: 20px; }
+        .tab-content[hidden] { display: none; }
+        .research-interests { padding-left: 22px; }
+        .research-interests li { margin-bottom: 8px; }
+        .news-list { list-style: none; padding: 0; }
+        .news-list li { display: grid; grid-template-columns: 94px minmax(0, 1fr);
+            gap: 14px; margin-bottom: 14px; }
+        .news-date { color: var(--dark-gray); font-size: .9em; padding-top: 2px; }
+        .news-list p { margin: 0; }
+        .personal-note { font-size: .93em; color: var(--dark-gray); margin: 14px 0; }
+        .personal-note summary { cursor: pointer; }
+        .personal-note p { margin: 6px 0 0 18px; }
+        code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+            font-size: .9em; overflow-wrap: anywhere; }
+        .publications-list li { padding-bottom: 20px; border-bottom: 1px solid var(--secondary-color); }
+        .publications-list li:last-child { border-bottom: none; }
+        .publications-list .venue { margin: 0 0 5px; }
+        .publications-list strong { line-height: 1.5; }
+        .publications-list .authors { display: inline-block; margin-top: 5px; }
+        .publication-status { display: inline-block; margin-left: 8px; padding: 1px 8px;
+            border-radius: 4px; background: var(--secondary-color); color: var(--dark-gray);
+            font-size: .78em; font-weight: 400; vertical-align: middle; }
+        .publication-links { margin: 8px 0 0; font-size: .9em; }
+        .publication-links a { margin-right: 14px; }
+        .member-list, .service-list { padding-left: 22px; }
+        .member-list li, .service-list li { margin-bottom: 12px; }
+        .member-detail, .course-detail { display: block; color: var(--dark-gray); font-size: .94em; }
+        .course-list { list-style: none; padding: 0; }
+        .course-list li { margin-bottom: 22px; }
+        .course-term { color: var(--primary-color); font-weight: 700; display: block; }
+        .site-footer { margin: 35px 0 10px; padding-top: 14px;
+            border-top: 1px solid var(--secondary-color); color: var(--dark-gray); font-size: .85em; }
+        @media (max-width: 768px) {
+            .sidebar { flex-basis: auto; }
+            .sidebar .contact-info, .sidebar .contact-links { max-width: 340px; margin-left: auto; margin-right: auto; }
+            .tabs { gap: 0; }
+            .tab-button { padding: 10px 12px; font-size: 1em; }
+        }
+        @media (max-width: 420px) {
+            .container { padding: 0 16px; }
+            .tab-button { padding: 10px 9px; font-size: .95em; }
+            .news-list li { grid-template-columns: 1fr; gap: 2px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { transition: none !important; }
+        }
+        @media print {
+            body { font-size: 10pt; }
+            .container { display: block; max-width: none; margin: 0; padding: 0; }
+            .sidebar { margin: 0 0 20px; text-align: left; }
+            .sidebar .profile-pic, .tabs, .skip-link, .personal-note, .contact-links { display: none; }
+            .sidebar p { padding-left: 0; }
+            .tab-content, .tab-content[hidden] { display: block !important; }
+            .tab-content { break-before: auto; }
+            h3, h4 { break-after: avoid; }
+            .publications-list li, .course-list li { break-inside: avoid; }
+            a { color: inherit; }
+            .site-footer { font-size: 9pt; }
+        }
+</style>
+<link href="https://haotianzhang.com/" rel="canonical"/></head>
+<body><a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="container">
+<aside class="sidebar">
+<img alt="Haotian Zhang" class="profile-pic" decoding="async" height="200" src="profile.png" width="200"/>
+<h1>Haotian Zhang</h1>
+<h2>张浩天</h2>
+<h2>Assistant Professor</h2>
+<div class="contact-info">
+<p>
+                    Department of Computer Science<br/>
+                    Ying Wu College of Computing<br/>
+                    New Jersey Institute of Technology (NJIT)
+                </p>
+<p>
+<strong>Office:</strong> GITC 4303<br/>
+<strong>Email:</strong> haotian.zhang [at] njit.edu
+                </p>
+</div>
+<div class="contact-links">
+<a href="https://scholar.google.com/citations?user=sMHyQnYAAAAJ&amp;hl=en" rel="noopener noreferrer" target="_blank">Google Scholar</a>
+
+<a href="https://dblp.org/pid/83/4184-6" rel="noopener noreferrer" target="_blank">DBLP</a></div>
+</aside>
+<main class="main-content" id="main-content">
+<nav aria-label="Main sections" class="tabs">
+<a class="tab-button active" href="#home" id="tab-home">Home</a>
+<a class="tab-button" href="#publications" id="tab-publications">Publications</a>
+<a class="tab-button" href="#team" id="tab-team">Team</a>
+<a class="tab-button" href="#teaching" id="tab-teaching">Teaching</a>
+<a class="tab-button" href="#service" id="tab-service">Service</a>
+</nav>
+<section aria-labelledby="home-heading" class="tab-content active" id="home">
+<h3 id="home-heading">About Me</h3>
+<p>I am an Assistant Professor in the <a href="https://cs.njit.edu/">Department of Computer Science</a>
+    at the <a href="https://www.njit.edu/">New Jersey Institute of Technology (NJIT)</a>, where I joined in Fall 2025.
+    I received my Ph.D. in Computer Engineering from the University of Texas at Arlington in 2023,
+    advised by Dr. <a href="https://cs.tulane.edu/~jming/">Jiang Ming</a>.</p>
+<p>My research lies at the intersection of <strong>AI/machine learning and software and systems security</strong>.
+    I develop automated methods to understand, analyze, and harden software, particularly when source code is unavailable.
+    My work combines program analysis with graph neural networks and large language models to recover program
+    structure and behavior and support practical security analysis.</p>
+<ul class="research-interests">
+<li><strong>Binary analysis and reverse engineering:</strong> recovering control flow, program semantics,
+        and function-level information from stripped binaries.</li>
+<li><strong>Learning for program analysis:</strong> graph-based representations and AI-assisted methods
+        for understanding software.</li>
+<li><strong>Software security and hardening:</strong> malware analysis, binary debloating,
+        vulnerability analysis, and embedded/IoT security.</li>
+</ul>
+<details class="personal-note">
+<summary>I am fueled by code, curiosity, and a dash of optimistic nihilism.</summary>
+<p>In a universe where intrinsic meaning is undefined, the act of creating meaning yields maximum
+        existential fulfillment. Q.E.D. — Quite Enjoyable, Dude!</p>
+</details>
+<div class="prospective-students">
+<h3>Prospective Students</h3>
+<p><strong>I am recruiting self-motivated Ph.D. students for fully funded positions starting in 2027 and beyond.</strong>
+        I welcome students with a strong background in computer science or engineering, solid programming skills
+        in C/C++ or Python, and an interest in security, systems, or AI.</p>
+<p>Please email me with the subject line <code>[PhD Application] Your Name - Your University</code>.
+        Include your CV, transcripts, intended starting term, and a brief description of your research interests
+        and relevant experience. A link to a paper, project, or code sample is helpful when available.</p>
+<p>NJIT undergraduate and master's students interested in research are also welcome to contact me.</p>
+</div>
+<h3>Recent News</h3>
+<ul class="news-list">
+<li><time class="news-date" datetime="2026-09">Sep. 2026</time>
+<p>Our paper <em>Reassessing Function-Name Recovery in Stripped Binaries: Preprocessing, Metrics,
+            and Reproducibility</em> was accepted to <strong>APSEC 2026</strong>.
+            <a href="#publications">Publication details</a>.</p></li>
+<li><span class="news-date">Fall 2026</span>
+<p>Welcome <strong>Nabin Thapa</strong>, who joins our group as a Ph.D. student at NJIT!</p></li>
+<li><time class="news-date" datetime="2026-07">Jul. 2026</time>
+<p>Our paper <em>Long-Range Indirect Control-Flow Prediction in Stripped Binaries via Dual Virtual Hubs
+            and Multi-Task Graph Learning</em> was accepted to <strong>ACM CCS 2026</strong>.
+            <a href="#publications">Publication details</a>.</p></li>
+</ul>
+<h3>Honors &amp; Awards</h3>
+<ul>
+<li>IEEE Top Picks in Hardware and Embedded Security — Shortlisted, 2023</li>
+<li>ACM Student Research Competition Grand Finals — Second Place, 2022</li>
+<li>UTA CSE Outstanding Doctoral Student Award, 2022</li>
+<li>PLDI Student Research Competition — First Place, 2021</li>
+</ul>
+</section>
+<section aria-labelledby="publications-heading" class="tab-content" id="publications">
+<h3 id="publications-heading">Selected Publications</h3>
+<p><small>Selected publications, including accepted papers. My name is in <b>bold</b>.
+Full list on <a href="https://scholar.google.com/citations?user=sMHyQnYAAAAJ&amp;hl=en" rel="noopener noreferrer" target="_blank">Google Scholar</a>.</small></p>
+<div class="publications-list">
+<ul><li id="icflownet-2026">
+<p class="venue">[CCS '26] <span class="publication-status">Accepted</span></p>
+<strong><a href="https://arxiv.org/abs/2609.03280" rel="noopener noreferrer" target="_blank">Long-Range Indirect Control-Flow Prediction in Stripped Binaries via Dual Virtual Hubs and Multi-Task Graph Learning</a></strong><br/>
+<span class="authors">Kun Liu, Zhengming Ding, Chenke Luo, Tianyi Xu, Zizhan Zheng, <b>Haotian Zhang</b>, Jiang Ming</span><br/>
+<span class="note">33rd ACM Conference on Computer and Communications Security (CCS), 2026.</span>
+<p class="publication-links"><a href="https://arxiv.org/abs/2609.03280" rel="noopener noreferrer" target="_blank">arXiv</a>
+<a href="https://arxiv.org/pdf/2609.03280" rel="noopener noreferrer" target="_blank">Preprint PDF</a></p>
+</li><li id="function-name-recovery-2026">
+<p class="venue">[APSEC '26] <span class="publication-status">Accepted</span></p>
+<strong><a href="https://conf.researchr.org/track/apsec-2026/apsec-2026-technical-track" rel="noopener noreferrer" target="_blank">Reassessing Function-Name Recovery in Stripped Binaries: Preprocessing, Metrics, and Reproducibility</a></strong><br/>
+<span class="authors">Cristian Garces, Keith Mitchell, Kun Liu, <b>Haotian Zhang</b>, Chenke Luo, Jiang Ming</span><br/>
+<span class="note">33rd Asia-Pacific Software Engineering Conference (APSEC), Technical Track, 2026.</span>
+<p class="publication-links"><a href="https://conf.researchr.org/track/apsec-2026/apsec-2026-technical-track" rel="noopener noreferrer" target="_blank">Conference listing</a></p>
+</li><li>
+<p class="venue">[USENIX Security '23]</p>
+<strong><a href="https://www.usenix.org/conference/usenixsecurity23/presentation/cheng-binlin" rel="noopener noreferrer" target="_blank">On the Feasibility of Malware Unpacking via Hardware-assisted Loop Profiling</a></strong><br/>
+<span class="authors">Binlin Cheng, Erika A. Leal, <b>Haotian Zhang</b>, Jiang Ming</span><br/>
+<span class="note">32nd USENIX Security Symposium.</span>
+</li><li>
+<p class="venue">[ESORICS '23]</p>
+<strong><a href="https://dl.acm.org/doi/10.1007/978-3-031-51476-0_23" rel="noopener noreferrer" target="_blank">Intelligent Zigbee Protocol Fuzzing via Constraint-Field Dependency Inference</a></strong><br/>
+<span class="authors">Mengfei Ren, <b>Haotian Zhang</b>, Xiaolei Ren, Jiang Ming, Yu Lei</span><br/>
+<span class="note">28th European Symposium on Research in Computer Security.</span>
+</li><li>
+<p class="venue">[ASPLOS '22]</p>
+<strong><a href="https://dl.acm.org/doi/10.1145/3503222.3507768" rel="noopener noreferrer" target="_blank">One Size Does Not Fit All: Security Hardening of MIPS Embedded Systems via Static Binary Debloating for Shared Libraries</a></strong>
+<a href="https://www.acm.org/publications/policies/artifact-review-and-badging-current" rel="noopener noreferrer" target="_blank"><img alt="ACM Artifacts Badges" class="icon" decoding="async" loading="lazy" src="acm_badges.jpg"/></a><br/>
+<span class="authors"><b>Haotian Zhang</b>, Mengfei Ren, Yu Lei, Jiang Ming</span><br/>
+<span class="note">27th International Conference on Architectural Support for Programming Languages and Operating Systems. <i>(Shortlisted for IEEE Top Picks '23)</i></span>
+</li><li>
+<p class="venue">[USENIX Security '21]</p>
+<strong><a href="https://www.usenix.org/conference/usenixsecurity21/presentation/cheng-binlin" rel="noopener noreferrer" target="_blank">Obfuscation-Resilient Executable Payload Extraction From Packed Malware</a></strong><br/>
+<span class="authors">Binlin Cheng, Jiang Ming, Erika A. Leal, <b>Haotian Zhang</b>, Jianming Fu, Guojun Peng, Jean-Yves Marion</span><br/>
+<span class="note">30th USENIX Security Symposium.</span>
+</li><li>
+<p class="venue">[CCS '20]</p>
+<strong><a href="https://dl.acm.org/doi/10.1145/3372297.3423342" rel="noopener noreferrer" target="_blank">PatchScope: Memory Object Centric Patch Diffing</a></strong><br/>
+<span class="authors">Lei Zhao, Yuncong Zhu, Jiang Ming, Yichen Zhang, <b>Haotian Zhang</b>, Heng Yin</span><br/>
+<span class="note">27th ACM Conference on Computer and Communications Security.</span>
+</li></ul>
+</div>
+</section>
+<section aria-labelledby="team-heading" class="tab-content" id="team">
+<h3 id="team-heading">Research Group</h3>
+<p>Our group studies binary analysis, software and systems security, and machine learning for program understanding.
+    Interested in joining us? See the <a href="#home">information for prospective students</a>.</p>
+<h4>Ph.D. Students</h4>
+<ul class="member-list">
+<li><strong>Nabin Thapa</strong><span class="member-detail">Computer Science, NJIT · Fall 2026–present</span></li>
+</ul>
+<h4>Undergraduate Researchers</h4>
+<ul class="member-list">
+<li><strong>Zachary A. Ibrahim</strong><span class="member-detail">Computer Science, NJIT</span></li>
+</ul>
+<h4>Research Co-Mentoring</h4>
+<ul class="member-list">
+<li><strong>Cristian C. Garces</strong><span class="member-detail">Ph.D. student, Tulane University · Co-mentored with Dr. Jiang Ming</span></li>
+<li><strong>Kun Liu</strong><span class="member-detail">Ph.D. student, Tulane University · Co-mentored with Dr. Jiang Ming</span></li>
+</ul>
+</section>
+<section aria-labelledby="teaching-heading" class="tab-content" id="teaching">
+<h3 id="teaching-heading">Teaching at NJIT</h3>
+<ul class="course-list">
+<li><span class="course-term">Fall 2026</span>
+<strong>CS 485 / CS 647 — Counter Hacking Techniques</strong>
+<span class="course-detail">Cross-listed undergraduate/graduate in-person course; additional online graduate section, CS 647-851.</span></li>
+<li><span class="course-term">Spring 2026</span>
+<strong>CS 785 — Advanced Binary Analysis with Machine Learning</strong>
+<span class="course-detail">Designed and taught a new graduate special-topics course connecting binary analysis with machine learning, paper discussions, and research projects.</span></li>
+<li><span class="course-term">Fall 2025</span>
+<strong>CS 485 / CS 647 — Counter Hacking Techniques</strong>
+<span class="course-detail">Cross-listed undergraduate/graduate course with hands-on security laboratories and CTF-style assignments.</span></li>
+</ul>
+<h3>Past Teaching Experience at UT Arlington</h3>
+<p>As a Graduate Teaching Assistant, I was involved in the following courses:</p>
+<ul>
+<li>CSE 4380/5380: Information Security (designed Capture the Flag labs)</li>
+<li>CSE 4382/5382: Secure Programming</li>
+<li>CSE 5324: Software Engineering</li>
+<li>CSE 3330: Database Systems and File Structures</li>
+</ul>
+</section>
+<section aria-labelledby="service-heading" class="tab-content" id="service">
+<h3 id="service-heading">Professional Service</h3>
+<h4>Program Committees</h4>
+<ul class="service-list">
+<li><strong>IEEE Symposium on Security and Privacy (S&amp;P) 2027</strong><br/>
+            Program Committee Member · <a href="https://sp2027.ieee-security.org/cfpapers.html" rel="noopener noreferrer" target="_blank">Conference website</a></li>
+<li><strong>USENIX Security Symposium 2027</strong><br/>
+            Program Committee Member · <a href="https://www.usenix.org/conference/usenixsecurity27/call-for-papers" rel="noopener noreferrer" target="_blank">Conference website</a></li>
+</ul>
+<h3>Departmental Service at NJIT</h3>
+<h4>Academic Year 2025–2026</h4>
+<ul class="service-list">
+<li>Faculty Search Committee</li>
+<li>Cybersecurity Curriculum Committee</li>
+<li>M.S. Program Committee</li>
+</ul>
+</section>
+<footer class="site-footer">Last updated: <time datetime="2026-10-20">October 20, 2026</time>.</footer>
+</main>
+</div>
+<script>
+        (() => {
+            'use strict';
+            const nav = document.querySelector('.tabs');
+            const tabs = Array.from(nav.querySelectorAll('.tab-button'));
+            const panels = Array.from(document.querySelectorAll('.tab-content'));
+            const panelIds = new Set(panels.map(panel => panel.id));
+
+            function panelForHash(hash) {
+                const id = (hash || '').replace(/^#/, '');
+                if (panelIds.has(id)) return id;
+                const target = document.getElementById(id);
+                const parentPanel = target && target.closest('.tab-content');
+                return parentPanel ? parentPanel.id : 'home';
+            }
+
+            function activate(id, {focus = false, updateHash = false} = {}) {
+                if (!panelIds.has(id)) return;
+                panels.forEach(panel => {
+                    const selected = panel.id === id;
+                    panel.hidden = !selected;
+                    panel.classList.toggle('active', selected);
+                });
+                tabs.forEach(tab => {
+                    const selected = tab.getAttribute('href') === '#' + id;
+                    tab.classList.toggle('active', selected);
+                    tab.setAttribute('aria-selected', String(selected));
+                    tab.tabIndex = selected ? 0 : -1;
+                    if (selected && focus) tab.focus();
+                });
+                if (updateHash && location.hash !== '#' + id) {
+                    try {
+                        history.pushState(null, '', '#' + id);
+                    } catch (_) {
+                        // Local-file previews may restrict History API calls.
+                        location.hash = id;
+                    }
+                }
+            }
+
+            nav.setAttribute('role', 'tablist');
+            tabs.forEach(tab => {
+                const id = tab.getAttribute('href').slice(1);
+                tab.setAttribute('role', 'tab');
+                tab.setAttribute('aria-controls', id);
+                const panel = document.getElementById(id);
+                panel.setAttribute('role', 'tabpanel');
+                panel.setAttribute('aria-labelledby', tab.id);
+                panel.tabIndex = 0;
+            });
+
+            document.addEventListener('click', event => {
+                const link = event.target.closest('a[href^="#"]');
+                if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                const id = link.getAttribute('href').slice(1);
+                if (!panelIds.has(id)) return;
+                event.preventDefault();
+                activate(id, {focus: true, updateHash: true});
+            });
+
+            nav.addEventListener('keydown', event => {
+                const current = tabs.indexOf(document.activeElement);
+                if (current < 0) return;
+                let next;
+                switch (event.key) {
+                    case 'ArrowRight': next = (current + 1) % tabs.length; break;
+                    case 'ArrowLeft': next = (current - 1 + tabs.length) % tabs.length; break;
+                    case 'Home': next = 0; break;
+                    case 'End': next = tabs.length - 1; break;
+                    default: return;
+                }
+                event.preventDefault();
+                activate(tabs[next].getAttribute('href').slice(1), {focus: true, updateHash: true});
+            });
+
+            const restore = () => activate(panelForHash(location.hash));
+            window.addEventListener('hashchange', restore);
+            window.addEventListener('popstate', restore);
+            restore();
+        })();
+</script>
+</body>
+</html>
