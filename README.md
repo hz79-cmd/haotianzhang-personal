@@ -17,10 +17,11 @@ On Windows, use `python` if `python3` is unavailable. Open [the local preview](h
 
 ## How changes reach the site
 
-1. Create a short-lived branch from the latest `main`. Read [AGENTS.md](AGENTS.md) for editing conventions.
-2. Open a pull request with the proposed changes and public sources. GitHub Actions runs the offline validator. It checks local references and the structure of the site. Review external links and factual accuracy separately.
-3. For branches in this repository, use the Cloudflare Pages preview linked from the pull request when available. Treat previews and repository history as public.
-4. The site owner reviews and merges. With the Pages Git integration connected, Cloudflare publishes `main` automatically. Check the production home page and the affected section.
+1. Read [AGENTS.md](AGENTS.md) and this README before editing. Start a short-lived branch from the latest `main` and record its starting commit for rollback.
+2. Keep the site in English and report to the owner in Chinese. Verify public sources and links. Get explicit owner authorization before including unconfirmed papers, student information or private data. Treat previews and repository history as public.
+3. Run the validator and `git diff --check`, review the full diff, and test the local preview above including keyboard navigation. Check the Cloudflare Pages preview when available.
+4. Current branch protection requires a pull request to `main`. Wait for `Validate website` and all other required checks on the latest commit, then merge when GitHub permits. Never self-approve or bypass protection. The owner authorizes routine publicly verifiable updates without a separate sign-off. Direct fast-forward pushes are allowed only if branch protection permits them and the checks above pass. Never force-push.
+5. Cloudflare Pages publishes `main` automatically. Verify the deployment, production home page and affected sections. Leave credentials, settings, deployment configuration and infrastructure (including the VPS) unchanged.
 
 Cloudflare Pages settings for this site
 
@@ -34,4 +35,4 @@ Cloudflare Pages settings for this site
 | Dependencies | Python standard library |
 | Deployment secrets in GitHub Actions | None |
 
-For a bad release, the owner can restore a previous successful production deployment in Pages. Follow up by reverting the corresponding Git change via a pull request so the next build keeps the fix.
+For a bad release, the owner can restore a previous successful production deployment in Pages. Follow up by reverting the corresponding Git change with the same checks so the next build keeps the fix.
